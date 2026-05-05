@@ -1,3 +1,28 @@
+"""
+SCRIPT: Sincronizador de Carpetas (Copiar Nuevos)
+------------------------------------------------
+Este script compara dos carpetas seleccionadas por el usuario (una de origen y otra de destino).
+Si encuentra archivos en la carpeta de origen que NO están en la de destino, los copia
+añadiendo la terminación "_nuevo" al nombre del archivo original.
+
+PASOS PREVIOS:
+1. Ejecutar el script:
+   - Haz clic en el botón de Play en tu editor (o ejecuta `python copiar_archivos_nuevos.py` en la terminal).
+2. Selección de Origen:
+   - Aparecerá una ventana de aviso. Al aceptar, se abrirá el explorador de archivos.
+   - Selecciona la carpeta que contiene los archivos originales.
+3. Selección de Destino:
+   - Aparecerá otro aviso. Al aceptar, selecciona la carpeta donde quieres copiar los archivos que falten.
+4. Finalización:
+   - El script mostrará un mensaje indicando cuántos archivos se han copiado exitosamente.
+
+Módulos utilizados:
+- os: Gestión de rutas de archivos y lectura del contenido de las carpetas.
+- shutil: Permite realizar la copia física de los archivos de una ruta a otra.
+- tkinter: (tk, filedialog, messagebox) Módulos nativos de Python para crear ventanas emergentes
+           y abrir el explorador de archivos de Windows de forma visual.
+"""
+
 import os
 import shutil
 import tkinter as tk
@@ -36,8 +61,8 @@ def sincronizar_carpetas():
         return
 
     try:
-        # Obtener lista de archivos (ignorando subcarpetas)
-        archivos_origen = {f for f in os.listdir(carpeta_origen) if os.path.isfile(os.path.join(carpeta_origen, f))}
+        # Obtener lista de archivos (ignorando subcarpetas y archivos .ini)
+        archivos_origen = {f for f in os.listdir(carpeta_origen) if os.path.isfile(os.path.join(carpeta_origen, f)) and not f.lower().endswith('.ini')}
         archivos_final = {f for f in os.listdir(carpeta_final) if os.path.isfile(os.path.join(carpeta_final, f))}
         
         # Encontrar archivos que están en origen pero no en final

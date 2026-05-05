@@ -78,6 +78,8 @@ def extract_attachments_outlook(target_dir):
             raise Exception("No se encontró la carpeta 'Personal' en Outlook. Asegúrate de que el nombre sea exacto.")
 
         messages = found_folder.Items
+        total_items = messages.Count
+        print(f"Total de elementos detectados en la carpeta 'Personal' (antes de filtrar): {total_items}")
         
         # Ordenar mensajes por fecha (descendente)
         messages.Sort("[ReceivedTime]", True)
@@ -88,7 +90,7 @@ def extract_attachments_outlook(target_dir):
         filtered_messages = messages.Restrict(filter_str)
         
         count = len(filtered_messages)
-        print(f"Se han encontrado {count} correos de {SENDER_FILTER}.")
+        print(f"Se han encontrado {count} correos de {SENDER_FILTER} (después de filtrar).")
 
         for idx, msg in enumerate(filtered_messages):
             try:

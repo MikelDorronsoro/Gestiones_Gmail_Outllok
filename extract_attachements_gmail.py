@@ -44,6 +44,7 @@ except ImportError:
 
 GMAIL_USER = os.getenv("GMAIL_USER") or "TU_CORREO@gmail.com"
 GMAIL_PASS = os.getenv("GMAIL_PASS") or "TU_CONTRASEÑA_DE_APP"
+#concretamos para los correos de PostaMail@laboralkutxa.com
 SENDER_FILTER = "PostaMail@laboralkutxa.com"
 
 def select_directory():
